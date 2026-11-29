@@ -999,3 +999,36 @@ html.no-glow .ring{box-shadow:none!important}
 @media (hover:none),(pointer:coarse),(max-width:768px){
   [data-theme="dark"] .shot{box-shadow:0 0 24px rgba(var(--ext),.32)}
 }
+
+/* ---------- App-Bilder zum Durchblättern (Pfeile links und rechts) ---------- */
+.shot.shot-gallery{position:relative;overflow:visible;display:block}
+.shot-view{position:absolute;inset:0;overflow:hidden;border-radius:inherit;touch-action:pan-y}
+.shot-track{display:flex;height:100%;transition:transform .45s cubic-bezier(.22,.61,.36,1);will-change:transform}
+.shot.has-img .shot-track img{flex:0 0 100%;width:100%;height:100%}
+.gal-btn{
+  position:absolute;top:50%;z-index:2;width:46px;height:46px;margin-top:-23px;padding:0;
+  display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;
+  color:var(--accent);background:rgba(18,18,24,.72);border:1px solid rgba(var(--ext),.55);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 14px rgba(var(--ext),.3);
+  transition:background .2s ease,color .2s ease,opacity .2s ease;-webkit-tap-highlight-color:transparent
+}
+.gal-btn svg{width:22px;height:22px}
+.gal-prev{left:-70px}
+.gal-next{right:-70px}
+.gal-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){
+  .gal-btn:hover{background:var(--accent);color:var(--accent-ink)}
+}
+.gal-btn:active{background:var(--accent);color:var(--accent-ink)}
+.gal-count{position:absolute;left:0;right:0;top:calc(100% + 18px);text-align:center;font-size:13px;letter-spacing:.12em;color:var(--sub)}
+html.no-glow .gal-btn{box-shadow:none}
+/* Handy/Tablet: Pfeile unter dem Bild, Zähler dazwischen */
+@media (max-width:859px){
+  .app-head .shot.shot-gallery{margin-bottom:56px}
+  .gal-btn{top:calc(100% + 12px);margin-top:0;width:38px;height:38px}
+  .gal-btn svg{width:18px;height:18px}
+  .gal-prev{left:calc(50% - 72px)}
+  .gal-next{right:calc(50% - 72px)}
+  .gal-count{top:calc(100% + 23px);font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.shot-track{transition:none}}

@@ -311,6 +311,8 @@
       mode = ''; dragX = 0; samples = [];
       // Rand-Geste des Browsers (iPhone „Zurück“ vom linken Rand) nicht stören
       if (tx < 24) mode = 'ignore';
+      // In der Bildergalerie wischt man durch die Bilder, nicht zurück
+      if (e.target.closest && e.target.closest('.shot-view')) mode = 'ignore';
     }, { passive: true });
 
     window.addEventListener('touchmove', function (e) {
@@ -479,6 +481,34 @@
     if (instant) hub.classList.add('glow-off');
     else setTimeout(function () { hub.classList.add('glow-off'); }, 8700);   // nach dem Ausblenden (6 s + 2,6 s)
   })();
+
+  /* ---------- App-Bilder zum Durchblättern: Pfeile, Wischen, Pfeiltasten ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.shot-gallery'), function (g) {
+    var track = g.querySelector('.shot-track'), imgs = track.querySelectorAll('img');
+    var count = g.querySelector('.gal-count'), n = imgs.length, i = 0;
+    function show(k) {
+      i = (k + n) % n; // rundherum: nach dem letzten wieder das erste
+      track.style.transform = 'translate3d(' + (-i * 100) + '%,0,0)';
+      Array.prototype.forEach.call(imgs, function (im, j) {
+        if (j === i) { im.removeAttribute('aria-hidden'); im.loading = 'eager'; } else im.setAttribute('aria-hidden', 'true');
+      });
+      if (imgs[(i + 1) % n]) imgs[(i + 1) % n].loading = 'eager'; // nächstes Bild schon laden
+      if (count) count.textContent = (i + 1) + ' / ' + n;
+    }
+    g.querySelector('.gal-prev').addEventListener('click', function () { show(i - 1); });
+    g.querySelector('.gal-next').addEventListener('click', function () { show(i + 1); });
+    g.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { show(i - 1); e.preventDefault(); e.stopPropagation(); }
+      else if (e.key === 'ArrowRight') { show(i + 1); e.preventDefault(); e.stopPropagation(); }
+    });
+    var view = g.querySelector('.shot-view'), sx = 0, sy = 0;
+    view.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    view.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy) * 1.2) show(dx < 0 ? i + 1 : i - 1);
+    }, { passive: true });
+    show(0);
+  });
 
   /* ---------- Orientierungsstrahl: Unterseiten je Bereich (immer nur die nächste Ebene) ---------- */
   var RAIL_SUBS = {
