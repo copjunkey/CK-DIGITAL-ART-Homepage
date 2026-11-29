@@ -1032,6 +1032,6 @@ html.no-glow .gal-btn{box-shadow:none}
   .gal-count{top:calc(100% + 23px);font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){.shot-track{transition:none}}
-/* App-Bilder: deutlich kleinere Eckenradien */
-.shot,.app-head .shot{border-radius:12px}
-@media (max-width:859px){.shot,.app-head .shot{border-radius:9px}}
+/* App-Bilder: Ecken wie die Karten in der App – drei Ecken eckig, unten rechts abgerundet */
+.shot,.app-head .shot{border-radius:0 0 22px 0}
+@media (max-width:859px){.shot,.app-head .shot{border-radius:0 0 14px 0}}
