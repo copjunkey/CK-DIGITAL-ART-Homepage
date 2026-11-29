@@ -4,8 +4,7 @@ Homepage von CK - Digital Art (Inhaber Christian Kohl). Schlichtes HTML/CSS, ohn
 
 ## Seiten
 - `index.html` – Start, Leistungen, Apps, Fotografie, Kontakt
-- `app1.html` – App-Seite (Platzhalter)
-- `app2.html` – App-Seite (Platzhalter)
+- `buecherwelt.html` – App-Seite BücherWelt (Vorzeige-App)
 - `leistung-apps.html`, `leistung-web-foto.html` – Leistungsseiten (Platzhalter)
 - `galerie.html` – Fotografie (Bilder unter `bilder/galerie/` ablegen)
 - `impressum.html`, `datenschutz.html` – Rechtliches (Stand 26.11.2026, mit echten Angaben)

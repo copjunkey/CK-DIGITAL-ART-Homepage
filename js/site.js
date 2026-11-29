@@ -483,7 +483,7 @@
   /* ---------- Orientierungsstrahl: Unterseiten je Bereich (immer nur die nächste Ebene) ---------- */
   var RAIL_SUBS = {
     services: [['leistung-apps.html', 'Apps & Software'], ['leistung-web-foto.html', 'Webdesign & Fotografie']],
-    apps: [['app1.html', 'Fokus'], ['app2.html', 'Vorrat'], ['app3.html', 'Wegbegleiter'], ['app4.html', 'Pflanzenpuls']],
+    apps: [['buecherwelt.html', 'BücherWelt']],
     fotografie: [['galerie.html', 'Fotografie']]
   };
   function railSubList(key, n, current, collapsible) {
