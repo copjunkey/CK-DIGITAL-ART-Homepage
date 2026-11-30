@@ -1104,3 +1104,5 @@ html.lb-open .quick-toggle,html.lb-open .rail,html.lb-open .scroll-hint,html.lb-
 }
 /* Hintergründe ohne Schleier: abgesetzte Bereiche (.band) zeigen denselben Hintergrund wie alle anderen */
 .band{background:none;border-top:0;border-bottom:0}
+/* Milcheffekt bleibt unabhängig vom Schalter „Leuchten aus“ (der sonst alle filter entfernt) */
+html.no-glow .cards.is-prerelease .card > *{filter:blur(2px)!important}
