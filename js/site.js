@@ -510,6 +510,89 @@
     show(0);
   });
 
+  /* ---------- Fotos groß ansehen (Lightbox): Pfeile, Wischen, Pfeiltasten, Esc ---------- */
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('a[data-lightbox]'));
+    if (!links.length) return;
+    var chev = function (pts) {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="' + pts + '"/></svg>';
+    };
+    var box = document.createElement('div');
+    box.className = 'lightbox';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Foto');
+    box.hidden = true;
+    box.innerHTML = '<figure class="lb-stage"><img class="lb-img" alt=""><figcaption class="lb-cap"></figcaption></figure>' +
+      '<button type="button" class="gal-btn lb-prev" aria-label="Vorheriges Foto">' + chev('15 5 8 12 15 19') + '</button>' +
+      '<button type="button" class="gal-btn lb-next" aria-label="Nächstes Foto">' + chev('9 5 16 12 9 19') + '</button>' +
+      '<button type="button" class="gal-btn lb-close" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>' +
+      '<span class="lb-count" aria-live="polite"></span>';
+    document.body.appendChild(box);
+    var img = box.querySelector('.lb-img'), cap = box.querySelector('.lb-cap'), cnt = box.querySelector('.lb-count');
+    var i = 0, opener = null, n = links.length;
+    function show(k) {
+      i = (k + n) % n;
+      var a = links[i], t = a.querySelector('img');
+      img.classList.remove('is-loaded');
+      img.onload = function () { img.classList.add('is-loaded'); };
+      img.src = a.getAttribute('href');
+      img.alt = t ? t.alt : '';
+      cap.textContent = t ? t.alt : '';
+      cnt.textContent = (i + 1) + ' / ' + n;
+      new Image().src = links[(i + 1) % n].getAttribute('href'); // nächstes Foto vorladen
+    }
+    function open(k) {
+      opener = document.activeElement;
+      show(k);
+      box.hidden = false;
+      root.classList.add('lb-open');
+      requestAnimationFrame(function () { box.classList.add('is-open'); });
+      box.querySelector('.lb-close').focus({ preventScroll: true });
+    }
+    function close() {
+      box.classList.remove('is-open');
+      root.classList.remove('lb-open');
+      setTimeout(function () { box.hidden = true; img.removeAttribute('src'); }, 250);
+      if (opener && opener.focus) opener.focus({ preventScroll: true });
+    }
+    links.forEach(function (a, k) {
+      a.addEventListener('click', function (e) {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault(); e.stopPropagation(); open(k);
+      });
+    });
+    box.querySelector('.lb-prev').addEventListener('click', function () { show(i - 1); });
+    box.querySelector('.lb-next').addEventListener('click', function () { show(i + 1); });
+    box.querySelector('.lb-close').addEventListener('click', close);
+    box.addEventListener('click', function (e) { if (e.target === box || e.target.classList.contains('lb-stage')) close(); });
+    // Solange offen: Tasten, Mausrad und Wischen gehören nur der Lightbox (keine Bereichs-Navigation darunter)
+    window.addEventListener('keydown', function (e) {
+      if (box.hidden) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') show(i - 1);
+      else if (e.key === 'ArrowRight') show(i + 1);
+      else if (e.key === 'Tab') {
+        var f = box.querySelectorAll('button'), first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { last.focus(); e.preventDefault(); }
+        else if (!e.shiftKey && document.activeElement === last) { first.focus(); e.preventDefault(); }
+        e.stopImmediatePropagation();
+        return;
+      } else return;
+      e.preventDefault(); e.stopImmediatePropagation();
+    }, true);
+    box.addEventListener('wheel', function (e) { e.preventDefault(); e.stopPropagation(); }, { passive: false });
+    var sx = 0, sy = 0;
+    box.addEventListener('touchstart', function (e) { e.stopPropagation(); sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    box.addEventListener('touchmove', function (e) { e.stopPropagation(); e.preventDefault(); }, { passive: false });
+    box.addEventListener('touchend', function (e) {
+      e.stopPropagation();
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) show(dx < 0 ? i + 1 : i - 1);
+      else if (dy > 90 && Math.abs(dy) > Math.abs(dx) * 1.5) close(); // nach unten wischen schließt
+    });
+  })();
+
   /* ---------- Orientierungsstrahl: Unterseiten je Bereich (immer nur die nächste Ebene) ---------- */
   var RAIL_SUBS = {
     services: [['leistung-apps.html', 'Apps & Software'], ['leistung-web-foto.html', 'Webdesign & Fotografie']],
