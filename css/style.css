@@ -1102,3 +1102,5 @@ html.lb-open .quick-toggle,html.lb-open .rail,html.lb-open .scroll-hint,html.lb-
   -webkit-mask:radial-gradient(circle at 100% 100%,#000 0,#000 25%,transparent 70%);
           mask:radial-gradient(circle at 100% 100%,#000 0,#000 25%,transparent 70%)
 }
+/* Hintergründe ohne Schleier: abgesetzte Bereiche (.band) zeigen denselben Hintergrund wie alle anderen */
+.band{background:none;border-top:0;border-bottom:0}
