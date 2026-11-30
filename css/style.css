@@ -1084,5 +1084,5 @@ html.lb-open .quick-toggle,html.lb-open .rail,html.lb-open .scroll-hint,html.lb-
 /* Funktionskarten bis zur offiziellen Freigabe milchig (wie die App-Bilder).
    Zum Freigeben die Klasse "is-prerelease" an den Karten entfernen. */
 .cards.is-prerelease .card{position:relative;overflow:hidden}
-.cards.is-prerelease .card > *{filter:blur(4px);-webkit-user-select:none;user-select:none}
-.cards.is-prerelease .card::after{content:"";position:absolute;inset:0;background:rgba(23,23,29,.30);pointer-events:none;border-radius:inherit}
+.cards.is-prerelease .card > *{filter:blur(2px);-webkit-user-select:none;user-select:none}
+.cards.is-prerelease .card::after{content:"";position:absolute;inset:0;background:rgba(23,23,29,.15);pointer-events:none;border-radius:inherit}
