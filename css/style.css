@@ -144,6 +144,14 @@ body::before{
     var(--bg);
   transition:background .3s ease;
 }
+/* Feine diagonale Linien im Hintergrund – unten rechts am deutlichsten, weich zur Mitte auslaufend */
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:repeating-linear-gradient(135deg,rgba(var(--ext),.13) 0 1px,transparent 1px 9px);
+  -webkit-mask:radial-gradient(70vmax 70vmax at 100% 100%,#000 0,#000 15%,transparent 70%);
+          mask:radial-gradient(70vmax 70vmax at 100% 100%,#000 0,#000 15%,transparent 70%)
+}
+@media print{body::after{display:none}}
 /* ---------- Kopfzeile ---------- */
 .site-header{
   position:-webkit-sticky;
