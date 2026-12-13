@@ -510,10 +510,39 @@
     show(0);
   });
 
+  /* ---------- Fotografie: nach Genre filtern ---------- */
+  (function () {
+    var bar = document.querySelector('.genre-filter');
+    if (!bar) return;
+    var tiles = Array.prototype.slice.call(document.querySelectorAll('.gallery [data-genre]'));
+    var chips = Array.prototype.slice.call(bar.querySelectorAll('[data-filter]'));
+    // Genres ohne Fotos ausblenden
+    chips.forEach(function (c) {
+      var f = c.getAttribute('data-filter');
+      if (f !== 'alle' && !tiles.some(function (t) { return t.getAttribute('data-genre') === f; })) c.hidden = true;
+    });
+    function apply(f) {
+      chips.forEach(function (c) {
+        var on = c.getAttribute('data-filter') === f;
+        c.classList.toggle('is-active', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      tiles.forEach(function (t) {
+        var show = f === 'alle' || t.getAttribute('data-genre') === f;
+        if (show && t.hidden) { t.hidden = false; t.classList.remove('tile-in'); void t.offsetWidth; t.classList.add('tile-in'); }
+        else if (!show) t.hidden = true;
+      });
+    }
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () { apply(c.getAttribute('data-filter')); });
+    });
+  })();
+
   /* ---------- Fotos groß ansehen (Lightbox): Pfeile, Wischen, Pfeiltasten, Esc ---------- */
   (function () {
-    var links = Array.prototype.slice.call(document.querySelectorAll('a[data-lightbox]'));
-    if (!links.length) return;
+    var all = Array.prototype.slice.call(document.querySelectorAll('a[data-lightbox]'));
+    if (!all.length) return;
+    var links = all; // nur die gerade sichtbaren Fotos (Genre-Filter) werden durchgeblättert
     var chev = function (pts) {
       return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="' + pts + '"/></svg>';
     };
@@ -556,10 +585,13 @@
       setTimeout(function () { box.hidden = true; img.removeAttribute('src'); }, 250);
       if (opener && opener.focus) opener.focus({ preventScroll: true });
     }
-    links.forEach(function (a, k) {
+    all.forEach(function (a) {
       a.addEventListener('click', function (e) {
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
-        e.preventDefault(); e.stopPropagation(); open(k);
+        e.preventDefault(); e.stopPropagation();
+        links = all.filter(function (x) { return !x.hidden; });
+        n = links.length;
+        open(links.indexOf(a));
       });
     });
     box.querySelector('.lb-prev').addEventListener('click', function () { show(i - 1); });

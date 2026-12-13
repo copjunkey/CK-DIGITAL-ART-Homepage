@@ -1106,3 +1106,23 @@ html.lb-open .quick-toggle,html.lb-open .rail,html.lb-open .scroll-hint,html.lb-
 .band{background:none;border-top:0;border-bottom:0}
 /* Milcheffekt bleibt unabhängig vom Schalter „Leuchten aus“ (der sonst alle filter entfernt) */
 html.no-glow .cards.is-prerelease .card > *{filter:blur(2px)!important}
+
+/* ---------- Fotografie: Genre-Auswahl ---------- */
+.genre-filter{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.genre-filter .chip{
+  font:inherit;font-size:14px;letter-spacing:.04em;padding:8px 16px;cursor:pointer;color:var(--sub);
+  background:rgba(23,23,29,.45);border:1px solid rgba(var(--ext),.3);border-radius:0 0 12px 0;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:color .2s ease,border-color .2s ease,background .2s ease;
+  -webkit-tap-highlight-color:transparent
+}
+.genre-filter .chip[hidden]{display:none}
+@media (hover:hover) and (pointer:fine){.genre-filter .chip:hover{color:var(--ink);border-color:rgba(var(--ext),.6)}}
+.genre-filter .chip.is-active{color:var(--accent-ink);background:var(--accent);border-color:var(--accent);box-shadow:0 0 14px rgba(var(--ext),.4)}
+.genre-filter .chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+html.no-glow .genre-filter .chip.is-active{box-shadow:none}
+.gallery .tile[hidden]{display:none}
+.gallery .tile-in{animation:ck-tile-in .35s ease both}
+@keyframes ck-tile-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.gallery .tile-in{animation:none}}
+@media (max-width:768px){.genre-filter{gap:8px;margin-top:16px}.genre-filter .chip{font-size:13px;padding:7px 12px}}
+@media (min-width:769px){.gallery-page .gallery{max-width:calc((100vh - var(--header-h) - var(--footer-h) - 290px) * 2.5);max-width:calc((100svh - var(--header-h) - var(--footer-h) - 290px) * 2.5)}}
