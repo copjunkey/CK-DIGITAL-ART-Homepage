@@ -1126,3 +1126,6 @@ html.no-glow .genre-filter .chip.is-active{box-shadow:none}
 @media (prefers-reduced-motion:reduce){.gallery .tile-in{animation:none}}
 @media (max-width:768px){.genre-filter{gap:8px;margin-top:16px}.genre-filter .chip{font-size:13px;padding:7px 12px}}
 @media (min-width:769px){.gallery-page .gallery{max-width:calc((100vh - var(--header-h) - var(--footer-h) - 290px) * 2.5);max-width:calc((100svh - var(--header-h) - var(--footer-h) - 290px) * 2.5)}}
+
+/* Galerie mit vielen Fotos: volle Breite, Seite scrollt normal */
+@media (min-width:769px){.gallery-page .gallery{max-width:1120px}}
